@@ -1,6 +1,7 @@
 # claude-skills
 
-システム開発・アプリ開発・個人開発を、企画からマネタイズ・運用まで一気通貫でカバーする Claude Code 用の汎用スキル集(全37スキル)。
+システム開発・アプリ開発・個人開発を、企画からマネタイズ・運用まで一気通貫でカバーする Claude Code 用の汎用スキル集(全42スキル)。
+ドメイン知識のスキルに加えて、優秀なエンジニアの「仕事の進め方」(タスク遂行・意思決定・引き継ぎ)もスキル化しており、どのモデルが司令塔でも同じ品質でタスクを進められることを目指している。
 
 すべてのスキルに共通する設計思想:
 
@@ -10,11 +11,16 @@
 
 ## スキル一覧
 
-### 土台
+### 土台(仕事の進め方)
 
 | スキル | 内容 |
 |---|---|
 | [orchestration](skills/orchestration/SKILL.md) | モデル委譲プロトコル。司令塔/上級/中堅/軽作業の役割分担、委譲プロンプトの書き方、並列化パターン |
+| [skill-navigator](skills/skill-navigator/SKILL.md) | スキルルーター。タスク→スキル対応表、フェーズ判定、症状ベースの逆引き |
+| [task-execution](skills/task-execution/SKILL.md) | タスク遂行プロトコル。依頼の解釈、聞くべきこと/決めてよいことの判断、検証してから完了報告 |
+| [decision-making](skills/decision-making/SKILL.md) | 技術的意思決定。可逆/不可逆の区別、トレードオフ表、調査の打ち切り基準 |
+| [codebase-exploration](skills/codebase-exploration/SKILL.md) | コードベース理解。読む順序、規約の帰納、並列調査、変更前の影響調査 |
+| [session-handoff](skills/session-handoff/SKILL.md) | 引き継ぎ・状態永続化。progress.md運用、引き継ぎ文書、セッションをまたぐ再開手順 |
 
 ### 企画・ビジネス
 
@@ -114,8 +120,10 @@
          フィードバック(ux-research / analytics-kpi)
               → 次イテレーション(mvp-development の段階的リリース)
 
-横断: orchestration(全スキルの土台) / project-management / git-workflow /
-      documentation / skill-authoring / solo-development(個人開発の場合)
+横断: skill-navigator(入口) / task-execution(進め方) / orchestration(委譲) /
+      decision-making / codebase-exploration / session-handoff /
+      project-management / git-workflow / documentation / skill-authoring /
+      solo-development(個人開発の場合)
 ```
 
 ## インストール
