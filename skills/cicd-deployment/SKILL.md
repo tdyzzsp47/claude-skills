@@ -177,4 +177,3 @@ release:
 - [[monitoring-operations]] — デプロイ後の観測・アラート設計
 - [[git-workflow]] — ブランチ戦略・タグ運用
 - [[solo-development]] — 個人開発でのCI/CD現実解
-- [[infrastructure]] — インフラ構成管理(IaC)

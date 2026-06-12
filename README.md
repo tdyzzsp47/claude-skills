@@ -1,6 +1,6 @@
 # claude-skills
 
-システム開発・アプリ開発・個人開発を、企画からマネタイズ・運用まで一気通貫でカバーする Claude Code 用の汎用スキル集(全30スキル)。
+システム開発・アプリ開発・個人開発を、企画からマネタイズ・運用まで一気通貫でカバーする Claude Code 用の汎用スキル集(全37スキル)。
 
 すべてのスキルに共通する設計思想:
 
@@ -26,6 +26,8 @@
 | [growth-launch](skills/growth-launch/SKILL.md) | ローンチ・集客。Product Hunt等のチャネル、AARRRファネル、繰り返しローンチ |
 | [legal-compliance](skills/legal-compliance/SKILL.md) | 法務。利用規約・プライバシーポリシー・特商法表記・OSSライセンス(※法的助言ではない) |
 | [solo-development](skills/solo-development/SKILL.md) | 個人開発の進め方。完成させる技術、時間・モチベーション管理、運用コスト最小化、損切り基準 |
+| [ux-research](skills/ux-research/SKILL.md) | UXリサーチ。ユーザーインタビュー(The Mom Test)、ユーザビリティテスト、プロトタイプ検証 |
+| [analytics-kpi](skills/analytics-kpi/SKILL.md) | データ分析・KPI。北極星指標、KPIツリー、イベント設計、A/Bテスト |
 
 ### 上流工程
 
@@ -50,6 +52,9 @@
 | [refactoring](skills/refactoring/SKILL.md) | リファクタリング。特性テスト、小さいステップ、技術的負債登録簿、ストラングラーフィグ |
 | [security](skills/security/SKILL.md) | セキュリティ。認可漏れ(IDOR)対策、インジェクション対策、秘密情報管理、OWASP Top 10 |
 | [performance-optimization](skills/performance-optimization/SKILL.md) | 性能改善。計測ファースト、N+1等の定番ボトルネック、キャッシュ設計、前後比較 |
+| [accessibility](skills/accessibility/SKILL.md) | アクセシビリティ。セマンティックHTML、コントラスト、キーボード操作、3層テスト |
+| [i18n-localization](skills/i18n-localization/SKILL.md) | 国際化。文字列外部化、複数形・フォーマット対応、翻訳ワークフロー |
+| [llm-integration](skills/llm-integration/SKILL.md) | LLM機能組み込み。プロンプト設計、評価(eval)、コスト管理、プロンプトインジェクション対策 |
 
 ### 運用・デリバリー
 
@@ -59,6 +64,7 @@
 | [monitoring-operations](skills/monitoring-operations/SKILL.md) | 運用・監視。観測性の3本柱、アラート設計、障害対応フロー、ポストモーテム |
 | [git-workflow](skills/git-workflow/SKILL.md) | Git運用。ブランチ戦略の選択、コミット規約、PR運用、エージェント並列開発のworktree運用 |
 | [documentation](skills/documentation/SKILL.md) | ドキュメント。README/CLAUDE.md/ADR/ランブックの書き分け、鮮度管理 |
+| [mobile-app-release](skills/mobile-app-release/SKILL.md) | モバイルリリース。ストア申請、審査ガイドラインの地雷、リジェクト対応、段階的ロールアウト |
 
 ### プロジェクト運営
 
@@ -75,29 +81,41 @@
 | [mvp-development](skills/mvp-development/SKILL.md) | MVP開発。コア価値の特定、最初から丁寧に作るもの/後回しでよいものの判断基準 |
 | [microservices](skills/microservices/SKILL.md) | マイクロサービス。採用判断(Monolith First)、サービス境界、Saga、観測性 |
 
+### スキル管理
+
+| スキル | 内容 |
+|---|---|
+| [skill-authoring](skills/skill-authoring/SKILL.md) | SKILL.md新規作成・改善のメタスキル。description設計、統一セクション構成、バリデーション、発動テスト |
+
 ## 典型的な使い方の流れ
 
 ```
 【企画】 idea-generation → market-research → monetization
+              │   (ユーザーの声を聞く: ux-research)
               ↓
-【要件】 requirements-definition ──┬─→ screen-design
+【要件】 requirements-definition ──┬─→ screen-design(a11yは accessibility)
               │                    └─→ non-functional-requirements
               ↓
 【設計】 architecture-design → database-design / api-design / detailed-design
-              │        └─ (必要な場合のみ) microservices
+              │        ├─ (必要な場合のみ) microservices
+              │        └─ (AI機能を入れるなら) llm-integration
               ↓
 【計画】 estimation → task-breakdown
               ↓
 【実装】 implementation ⇄ testing → code-review
               │   (随時: debugging / refactoring / security / performance-optimization)
+              │   (多言語なら i18n-localization)
               ↓
 【公開】 cicd-deployment → growth-launch → monitoring-operations
-              │                └─ 公開前に legal-compliance を確認
+              │      ├─ 公開前に legal-compliance を確認
+              │      ├─ アプリなら mobile-app-release
+              │      └─ 計測は analytics-kpi
               ↓
-         フィードバック → 次イテレーション(mvp-development の段階的リリース)
+         フィードバック(ux-research / analytics-kpi)
+              → 次イテレーション(mvp-development の段階的リリース)
 
 横断: orchestration(全スキルの土台) / project-management / git-workflow /
-      documentation / solo-development(個人開発の場合)
+      documentation / skill-authoring / solo-development(個人開発の場合)
 ```
 
 ## インストール
